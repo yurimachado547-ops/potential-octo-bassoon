@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - ClickOfertas</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===================================
+           ESTILOS PÁGINA FAQ
+           =================================== */
+
+        .faq-hero {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 80px;
+            border-bottom: 3px solid var(--color-primary);
+        }
+
+        .faq-hero h1 {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .faq-hero p {
+            font-size: 1.3em;
+            color: var(--color-text-secondary);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .faq-category {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--color-border);
+            transition: var(--transition);
+        }
+
+        .faq-category:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.1);
+        }
+
+        .faq-category-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--color-text);
+        }
+
+        .faq-category-subtitle {
+            font-size: 0.9em;
+            color: var(--color-text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .faq-category-link {
+            display: inline-block;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .faq-category-link:hover {
+            color: var(--color-secondary);
+            transform: translateX(5px);
+        }
+
+        .faq-questions {
+            margin-bottom: 80px;
+        }
+
+        .faq-section-title {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.1);
+        }
+
+        .faq-question {
+            padding: 24px;
+            background: var(--bg-card);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--bg-secondary);
+        }
+
+        .faq-question h3 {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--color-text);
+            flex: 1;
+        }
+
+        .faq-icon {
+            font-size: 1.8em;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 0 24px 24px 24px;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            background: var(--bg-secondary);
+        }
+
+        .faq-answer-content p {
+            margin: 0;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .faq-hero h1 {
+                font-size: 2.5em;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-section-title {
+                font-size: 2em;
+            }
+
+            .faq-question h3 {
+                font-size: 1.1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .faq-hero {
+                padding: 60px 0;
+            }
+
+            .faq-hero h1 {
+                font-size: 1.8em;
+            }
+
+            .faq-question {
+                padding: 16px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .faq-question h3 {
+                font-size: 1em;
+            }
+
+            .faq-icon {
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="header-content">
+                    <h1 class="logo">🛍️ ClickOfertas</h1>
+                    <p class="tagline">Dúvidas? Nós respondemos</p>
+                </div>
+                <nav class="header-nav">
+                    <a href="index.html" class="nav-link">🏠 Home</a>
+                    <a href="sobre.html" class="nav-link">ℹ️ Sobre</a>
+                    <a href="faq.html" class="nav-link active">❓ FAQ</a>
+                    <a href="blog.html" class="nav-link">📝 Blog</a>
+                    <a href="avaliacoes.html" class="nav-link">⭐ Ava</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="faq-hero">
+        <div class="faq-container">
+            <h1>Perguntas Frequentes</h1>
+            <p>Encontre respostas para as perguntas mais comuns sobre a ClickOfertas</p>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="main">
+        <div class="faq-container">
+            <!-- CATEGORIAS -->
+            <div class="faq-grid">
+                <div class="faq-category">
+                    <div class="faq-category-title">🛒 Sobre Compras</div>
+                    <div class="faq-category-subtitle">Como funciona o processo de compra</div>
+                    <a href="#shopping" class="faq-category-link">Ver perguntas →</a>
+                </div>
+                <div class="faq-category">
+                    <div class="faq-category-title">🔒 Segurança</div>
+                    <div class="faq-category-subtitle">Sua privacidade é importante</div>
+                    <a href="#security" class="faq-category-link">Ver perguntas →</a>
+                </div>
+                <div class="faq-category">
+                    <div class="faq-category-title">📦 Produtos</div>
+                    <div class="faq-category-subtitle">Dúvidas sobre nossos produtos</div>
+                    <a href="#products" class="faq-category-link">Ver perguntas →</a>
+                </div>
+            </div>
+
+            <!-- SEÇÃO DE COMPRAS -->
+            <div class="faq-questions" id="shopping">
+                <h2 class="faq-section-title">🛒 Sobre Compras</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Como realizo uma compra na ClickOfertas?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>É muito simples! Navegue pela nossa página de produtos, encontre o item de seu interesse, clique nele e será redirecionado para a Shopee onde você poderá finalizar sua compra com segurança. Nós apenas facilitamos a busca!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Qual é o método de pagamento?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Nós não processamos pagamentos diretos. Você realiza toda a transação de forma segura na plataforma da Shopee, que aceita cartão de crédito, débito, pix, boleto e outras opções.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Qual é o prazo de entrega?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>O prazo de entrega varia de acordo com o vendedor e a região. Essas informações estarão disponíveis na página do produto na Shopee quando você clicar para comprar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Posso devolver um produto?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Sim! A Shopee oferece proteção ao comprador. Se o produto chegar defeituoso ou não corresponder à descrição, você poderá solicitar devolução ou reembolso através da plataforma da Shopee. Leia sempre as políticas de devolução antes de comprar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO DE SEGURANÇA -->
+            <div class="faq-questions" id="security">
+                <h2 class="faq-section-title">🔒 Segurança</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Meus dados estão seguros na ClickOfertas?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Sim! Nós não armazenamos dados de pagamento ou informações pessoais sensíveis. A ClickOfertas apenas direciona você para a Shopee, onde todas as transações são protegidas pela segurança de uma plataforma confiável.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>A ClickOfertas é uma plataforma oficial?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Somos um site afiliado da Shopee, funcionamos como um curadores de produtos. Não somos uma plataforma oficial de venda, mas sim um facilitador de busca que direciona você paras as melhores ofertas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Por que sou redirecionado para a Shopee?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>A ClickOfertas é um site que facilita a busca de produtos, mas não vendemos diretamente. Redirecionamos você para a Shopee onde você realiza a compra com segurança e proteção.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO DE PRODUTOS -->
+            <div class="faq-questions" id="products">
+                <h2 class="faq-section-title">📦 Produtos</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Como vocês escolhem quais produtos listar?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Selecionamos automaticamente produtos que estão em alta demanda, com excelentes avaliações de clientes e melhores preços. Nosso objetivo é facilitar sua busca concentrando as melhores ofertas em um único lugar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Os preços mostrados são os reais?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Os preços são atualizados regularmente, mas podem variar. Recomendamos sempre conferir o preço na página do produto na Shopee, pois promoções podem mudar a qualquer momento.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Vocês oferecem cupons ou desconto?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Nós não oferecemos cupons diretos, mas os preços que listamos já são das melhores ofertas disponíveis. Confira também os cupons que a própria Shopee oferece para economizar ainda mais!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Com qual frequência vocês atualizam os produtos?</h3>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Nós atualizamos os produtos frequentemente para garantir que você encontre as melhores ofertas do momento. Recomendamos visitar o site regularmente para descobrir novos produtos!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 ClickOfertas. Somos afiliados da Shopee.</p>
+            <p class="small-text">Os preços e produtos podem variar. Clique e confira na Shopee!</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Expandir/Colapsar
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', function() {
+                // Fechar todas as outras
+                document.querySelectorAll('.faq-item.active').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+
+                // Toggle da atual
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

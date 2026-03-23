@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliações - ClickOfertas</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===================================
+           ESTILOS PÁGINA AVALIAÇÕES
+           =================================== */
+
+        .reviews-hero {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 80px;
+            border-bottom: 3px solid var(--color-primary);
+        }
+
+        .reviews-hero h1 {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reviews-hero p {
+            font-size: 1.3em;
+            color: var(--color-text-secondary);
+        }
+
+        .reviews-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .reviews-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 100px;
+            align-items: start;
+        }
+
+        .add-review-section h2 {
+            font-size: 2.2em;
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--color-text);
+            font-size: 1em;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--color-border);
+            border-radius: var(--border-radius);
+            color: var(--color-text);
+            font-size: 1em;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--color-text-light);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: var(--bg-primary);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 10px;
+            font-size: 2em;
+            cursor: pointer;
+        }
+
+        .star {
+            transition: var(--transition);
+            filter: grayscale(100%);
+        }
+
+        .star:hover {
+            filter: grayscale(0%);
+            transform: scale(1.2);
+        }
+
+        .star.active {
+            filter: grayscale(0%);
+        }
+
+        .review-btn {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 16px rgba(255, 107, 53, 0.25);
+            width: 100%;
+        }
+
+        .review-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(255, 107, 53, 0.35);
+        }
+
+        .reviews-list-section h2 {
+            font-size: 2.2em;
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            grid-column: 1 / -1;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--color-border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+            box-shadow: 0 8px 16px rgba(255, 107, 53, 0.1);
+        }
+
+        .review-stars {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #ffc107;
+        }
+
+        .review-text {
+            color: var(--color-text);
+            font-size: 1em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        .review-date {
+            font-size: 0.85em;
+            color: var(--color-text-light);
+        }
+
+        .empty-reviews {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--color-text-secondary);
+            grid-column: 1 / -1;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .reviews-hero h1 {
+                font-size: 2.5em;
+            }
+
+            .reviews-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .reviews-hero {
+                padding: 60px 0;
+            }
+
+            .reviews-hero h1 {
+                font-size: 1.8em;
+            }
+
+            .add-review-section h2,
+            .reviews-list-section h2 {
+                font-size: 1.6em;
+            }
+
+            .star-rating {
+                font-size: 1.5em;
+            }
+        }
+
+        .success-message {
+            display: none;
+            background: #e8f5e9;
+            border-left: 4px solid var(--color-success);
+            padding: 16px 20px;
+            border-radius: var(--border-radius);
+            color: #2e7d32;
+            margin-bottom: 20px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="header-content">
+                    <h1 class="logo">🛍️ ClickOfertas</h1>
+                    <p class="tagline">Avaliações de clientes</p>
+                </div>
+                <nav class="header-nav">
+                    <a href="index.html" class="nav-link">🏠 Home</a>
+                    <a href="sobre.html" class="nav-link">ℹ️ Sobre</a>
+                    <a href="faq.html" class="nav-link">❓ FAQ</a>
+                    <a href="blog.html" class="nav-link">📝 Blog</a>
+                    <a href="avaliacoes.html" class="nav-link active">⭐ Avaliações</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="reviews-hero">
+        <div class="reviews-container">
+            <h1>Avaliações de Clientes</h1>
+            <p>Veja o que nossos clientes acham da ClickOfertas</p>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="main">
+        <div class="reviews-container">
+            <!-- FORMULÁRIO E AVALIAÇÕES -->
+            <div class="reviews-content">
+                <div class="add-review-section">
+                    <h2>📝 Deixe Sua Avaliação</h2>
+                    <div class="success-message" id="successMessage">
+                        ✅ Sua avaliação foi enviada com sucesso! Obrigado!
+                    </div>
+                    <form id="reviewForm">
+                        <div class="form-group">
+                            <label for="name">Seu Nome</label>
+                            <input type="text" id="name" name="name" placeholder="Como você se chama?" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rating">Sua Avaliação</label>
+                            <div class="star-rating" id="starRating">
+                                <span class="star" data-value="1">⭐</span>
+                                <span class="star" data-value="2">⭐</span>
+                                <span class="star" data-value="3">⭐</span>
+                                <span class="star" data-value="4">⭐</span>
+                                <span class="star" data-value="5">⭐</span>
+                            </div>
+                            <input type="hidden" id="rating" name="rating" value="5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="review">Seu Comentário</label>
+                            <textarea id="review" name="review" placeholder="O que você achou? Sua opinião é importante..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="review-btn">⭐ Enviar Avaliação</button>
+                    </form>
+                </div>
+
+                <div class="stats-section">
+                    <div style="background: var(--bg-card); padding: 40px; border-radius: var(--border-radius); border: 1px solid var(--color-border);">
+                        <h3 style="font-size: 1.8em; font-weight: 800; margin-bottom: 30px; color: var(--color-text);">📊 Estatísticas</h3>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="font-weight: 700; color: var(--color-text);">5 Estrelas</span>
+                                <span id="count5" style="color: var(--color-primary); font-weight: 700;">0</span>
+                            </div>
+                            <div style="background: var(--bg-secondary); height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div id="bar5" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="font-weight: 700; color: var(--color-text);">4 Estrelas</span>
+                                <span id="count4" style="color: var(--color-primary); font-weight: 700;">0</span>
+                            </div>
+                            <div style="background: var(--bg-secondary); height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div id="bar4" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="font-weight: 700; color: var(--color-text);">3 Estrelas</span>
+                                <span id="count3" style="color: var(--color-primary); font-weight: 700;">0</span>
+                            </div>
+                            <div style="background: var(--bg-secondary); height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div id="bar3" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="font-weight: 700; color: var(--color-text);">2 Estrelas</span>
+                                <span id="count2" style="color: var(--color-primary); font-weight: 700;">0</span>
+                            </div>
+                            <div style="background: var(--bg-secondary); height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div id="bar2" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="font-weight: 700; color: var(--color-text);">1 Estrela</span>
+                                <span id="count1" style="color: var(--color-primary); font-weight: 700;">0</span>
+                            </div>
+                            <div style="background: var(--bg-secondary); height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div id="bar1" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 35px; padding-top: 25px; border-top: 2px solid var(--color-border); text-align: center;">
+                            <div style="font-size: 3em; font-weight: 900; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                                <span id="averageRating">0</span>
+                            </div>
+                            <p style="color: var(--color-text-secondary); margin-top: 10px;">Avaliação Média</p>
+                            <p style="color: var(--color-text-light); font-size: 0.9em; margin-top: 5px;">Baseado em <span id="totalReviews">0</span> avaliações</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LISTA DE AVALIAÇÕES -->
+            <h2 style="grid-column: 1 / -1; font-size: 2.2em; font-weight: 800; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-top: 40px;">⭐ Avaliações Recentes</h2>
+
+            <div class="reviews-grid" id="reviewsList">
+                <div class="empty-reviews">
+                    <p style="font-size: 1.2em;">Ainda não há avaliações. Seja o primeiro a avaliar!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 ClickOfertas. Somos afiliados da Shopee.</p>
+            <p class="small-text">Os preços e produtos podem variar. Clique e confira na Shopee!</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let selectedRating = 5;
+
+        // Sistema de seleção de estrelas
+        document.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = star.getAttribute('data-value');
+                document.getElementById('rating').value = selectedRating;
+                
+                document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+                document.querySelectorAll('.star').forEach((s, index) => {
+                    if (index < selectedRating) {
+                        s.classList.add('active');
+                    }
+                });
+            });
+
+            star.addEventListener('mouseover', () => {
+                const hoverValue = star.getAttribute('data-value');
+                document.querySelectorAll('.star').forEach((s, index) => {
+                    if (index < hoverValue) {
+                        s.style.opacity = '1';
+                    } else {
+                        s.style.opacity = '0.3';
+                    }
+                });
+            });
+        });
+
+        document.getElementById('starRating').addEventListener('mouseleave', () => {
+            document.querySelectorAll('.star').forEach(s => s.style.opacity = '1');
+        });
+
+        // Marcar os 5 stars por padrão
+        document.querySelectorAll('.star').forEach((s, index) => {
+            if (index < 5) s.classList.add('active');
+        });
+
+        // Formulário de avaliação
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const review = {
+                nome: document.getElementById('name').value,
+                avaliacao: parseInt(document.getElementById('rating').value),
+                comentario: document.getElementById('review').value,
+                data: new Date().toLocaleDateString('pt-BR')
+            };
+
+            // Salvar no localStorage
+            const reviews = JSON.parse(localStorage.getItem('avaliacoes')) || [];
+            reviews.push(review);
+            localStorage.setItem('avaliacoes', JSON.stringify(reviews));
+
+            // Mostrar mensagem de sucesso
+            document.getElementById('successMessage').style.display = 'block';
+            this.reset();
+
+            // Resetar seleção de estrelas
+            selectedRating = 5;
+            document.querySelectorAll('.star').forEach((s, index) => {
+                if (index < 5) s.classList.add('active');
+                else s.classList.remove('active');
+            });
+
+            // Recarregar avaliações
+            setTimeout(() => {
+                carregarAvaliacoes();
+                document.getElementById('successMessage').style.display = 'none';
+            }, 1500);
+        });
+
+        // Carregar e exibir avaliações
+        function carregarAvaliacoes() {
+            const reviews = JSON.parse(localStorage.getItem('avaliacoes')) || [];
+            const reviewsList = document.getElementById('reviewsList');
+
+            if (reviews.length === 0) {
+                reviewsList.innerHTML = '<div class="empty-reviews"><p style="font-size: 1.2em;">Ainda não há avaliações. Seja o primeiro a avaliar!</p></div>';
+                atualizarEstatisticas([]);
+                return;
+            }
+
+            reviewsList.innerHTML = reviews.reverse().map(r => `
+                <div class="review-card">
+                    <div class="review-stars">${'⭐'.repeat(r.avaliacao)}</div>
+                    <p class="review-text">"${r.comentario}"</p>
+                    <p class="review-author">- ${r.nome}</p>
+                    <p class="review-date">${r.data}</p>
+                </div>
+            `).join('');
+
+            atualizarEstatisticas(reviews);
+        }
+
+        function atualizarEstatisticas(reviews) {
+            if (reviews.length === 0) {
+                document.getElementById('totalReviews').textContent = '0';
+                document.getElementById('averageRating').textContent = '0';
+                for (let i = 1; i <= 5; i++) {
+                    document.getElementById(`count${i}`).textContent = '0';
+                    document.getElementById(`bar${i}`).style.width = '0%';
+                }
+                return;
+            }
+
+            const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+            reviews.forEach(r => counts[r.avaliacao]++);
+
+            const total = reviews.length;
+            const media = (reviews.reduce((sum, r) => sum + r.avaliacao, 0) / total).toFixed(1);
+
+            document.getElementById('totalReviews').textContent = total;
+            document.getElementById('averageRating').textContent = media;
+
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`count${i}`).textContent = counts[i];
+                const percentage = (counts[i] / total) * 100;
+                document.getElementById(`bar${i}`).style.width = percentage + '%';
+            }
+        }
+
+        // Carregar ao abrir página
+        document.addEventListener('DOMContentLoaded', carregarAvaliacoes);
+    </script>
+</body>
+</html>
